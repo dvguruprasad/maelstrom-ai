@@ -1,0 +1,7 @@
+# Maelstrom release downloaded by run.sh (results live in maelstrom/store/)
+/maelstrom/
+maelstrom.tar.bz2
+
+__pycache__/
+*.pyc
+.DS_Store
