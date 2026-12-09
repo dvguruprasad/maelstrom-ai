@@ -14,6 +14,7 @@ Maelstrom needs JDK 11+. The servers here are plain Python 3 with no extra packa
 
 ```sh
 ./run.sh          # runs the echo workload against echo.py
+./run.sh unit     # unit tests for node.py
 ./run.sh serve    # results viewer at http://localhost:8080
 ```
 
@@ -27,4 +28,5 @@ Extra flags are passed through to Maelstrom, for example `./run.sh echo --log-st
 
 - [x] 1. Echo (`echo.py`)
 - [ ] 2. Unique IDs
+- [x] Reusable concurrent node (`node.py`)
 - [ ] 3. Broadcast

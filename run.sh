@@ -3,6 +3,7 @@
 #
 #   ./run.sh              # run the echo test (default)
 #   ./run.sh echo         # same thing
+#   ./run.sh unit         # run the unit tests in tests/
 #   ./run.sh serve        # open the results viewer at http://localhost:8080
 #
 # On first run this downloads the latest Maelstrom release into ./maelstrom/.
@@ -48,11 +49,15 @@ case "$cmd" in
     chmod +x "$ROOT/echo.py"
     ./maelstrom test -w echo --bin "$ROOT/echo.py" --node-count 1 --time-limit 10 "$@"
     ;;
+  unit)
+    cd "$ROOT"
+    python3 -m unittest discover -s tests -v "$@"
+    ;;
   serve)
     ./maelstrom serve
     ;;
   *)
-    echo "Unknown command: $cmd (try: echo, serve)" >&2
+    echo "Unknown command: $cmd (try: echo, unit, serve)" >&2
     exit 1
     ;;
 esac

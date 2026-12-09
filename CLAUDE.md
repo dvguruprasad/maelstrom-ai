@@ -15,8 +15,16 @@ the Maelstrom docs or source rather than memory.
 ```sh
 ./run.sh              # run the echo workload against echo.py (default)
 ./run.sh echo [flags] # extra flags pass through to `maelstrom test`
+./run.sh unit         # unit tests in tests/ (node.py concurrency behaviour)
 ./run.sh serve        # results viewer at http://localhost:8080
 ```
+
+## Workflow rule
+
+After **every** code change, run the tests: `./run.sh unit` plus the Maelstrom test for
+each affected workload (for node.py changes, every workload built on it). If anything
+fails, fix it before moving on to the next feature/story. Ask the user for review at
+the agreed checkpoints before starting the next feature.
 
 Useful flags: `--node-count N`, `--time-limit S`, `--rate R`, `--concurrency N`,
 `--latency MS`, `--nemesis partition`, `--availability total`, `--log-stderr`,
@@ -31,6 +39,9 @@ perf checker errors and the overall result is `valid? :unknown` even if the work
 
 ## Layout
 
+- `node.py` - reusable Node: STDIN reader, handler registry, per-message handler
+  threads, locks, send/reply/log, error replies. All workloads build on it.
+- `tests/test_node.py` - unit tests for node.py's concurrency guarantees
 - `echo.py` - chapter 2, echo workload (done)
 - `run.sh` - test runner; add a case per workload as chapters are added
 - `README.md` - setup notes and chapter progress checklist
@@ -48,6 +59,9 @@ perf checker errors and the overall result is `valid? :unknown` even if the work
 ## Conventions
 
 - Python 3 standard library only; no third-party packages.
+- Write intention-revealing code: good, consistent names for classes, methods and
+  variables. Comment only what is hard to understand (locks, concurrency primitives,
+  protocol subtleties); never comment code whose intent the names already reveal.
 - Don't mutate argument dicts (copy before adding fields, as `reply` does).
 - Once nodes become multi-threaded (broadcast onwards): one reader thread for STDIN,
   handlers off the reader thread, a re-entrant lock around msg_id allocation + the
