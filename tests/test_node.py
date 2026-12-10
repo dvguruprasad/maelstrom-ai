@@ -127,6 +127,16 @@ class NodeConcurrencyTest(unittest.TestCase):
         self.assertEqual((error["type"], error["code"], error["in_reply_to"]),
                          ("error", NOT_SUPPORTED, 2))
 
+    def test_unhandled_reply_gets_no_error_back(self):
+        stdout = io.StringIO()
+        Node(stdin=stdin_of(init_line(),
+                            message_line("n2", "n1", {"type": "gossip_ok", "msg_id": 5, "in_reply_to": 9}),
+                            message_line("n2", "n1", {"type": "error", "code": 10, "msg_id": 6,
+                                                      "in_reply_to": 10})),
+             stdout=stdout, stderr=io.StringIO()).main()
+
+        self.assertEqual([m["body"]["type"] for m in sent_messages(stdout)], ["init_ok"])
+
     def test_failing_handler_gets_crash_error_and_node_keeps_running(self):
         stdout, stderr = io.StringIO(), io.StringIO()
         node = Node(stdin=stdin_of(init_line(),

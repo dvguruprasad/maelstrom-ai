@@ -3,6 +3,7 @@
 #
 #   ./run.sh              # run the echo test (default)
 #   ./run.sh echo         # same thing
+#   ./run.sh broadcast    # run the broadcast workload against broadcast.py
 #   ./run.sh unit         # run the unit tests in tests/
 #   ./run.sh serve        # open the results viewer at http://localhost:8080
 #
@@ -49,6 +50,10 @@ case "$cmd" in
     chmod +x "$ROOT/echo.py"
     ./maelstrom test -w echo --bin "$ROOT/echo.py" --node-count 1 --time-limit 10 "$@"
     ;;
+  broadcast)
+    chmod +x "$ROOT/broadcast.py"
+    ./maelstrom test -w broadcast --bin "$ROOT/broadcast.py" --node-count 5 --time-limit 20 --rate 10 "$@"
+    ;;
   unit)
     cd "$ROOT"
     python3 -m unittest discover -s tests -v "$@"
@@ -57,7 +62,7 @@ case "$cmd" in
     ./maelstrom serve
     ;;
   *)
-    echo "Unknown command: $cmd (try: echo, unit, serve)" >&2
+    echo "Unknown command: $cmd (try: echo, broadcast, unit, serve)" >&2
     exit 1
     ;;
 esac

@@ -75,9 +75,16 @@ class Node:
     def reply(self, request, body):
         return self.send(request["src"], {**body, "in_reply_to": request["body"]["msg_id"]})
 
-    def reply_error(self, request, code, text):
-        if "msg_id" in request["body"]:
-            self.reply(request, {"type": "error", "code": code, "text": text})
+    def reply_error(self, message, code, text):
+        # Answering a reply (or an error) with an error could make two nodes
+        # bounce errors at each other forever, so only requests get one.
+        if self._is_request(message):
+            self.reply(message, {"type": "error", "code": code, "text": text})
+
+    @staticmethod
+    def _is_request(message):
+        body = message["body"]
+        return "msg_id" in body and "in_reply_to" not in body
 
     def on(self, msg_type, handler):
         # Usually called before main(); locked so registering later is safe too.

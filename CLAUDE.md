@@ -15,6 +15,7 @@ the Maelstrom docs or source rather than memory.
 ```sh
 ./run.sh              # run the echo workload against echo.py (default)
 ./run.sh echo [flags] # extra flags pass through to `maelstrom test`
+./run.sh broadcast [flags]  # broadcast workload: 5 nodes, 20 s, rate 10 by default
 ./run.sh unit         # unit tests in tests/ (node.py concurrency behaviour)
 ./run.sh serve        # results viewer at http://localhost:8080
 ```
@@ -43,6 +44,8 @@ perf checker errors and the overall result is `valid? :unknown` even if the work
   threads, locks, send/reply/log, error replies. All workloads build on it.
 - `tests/test_node.py` - unit tests for node.py's concurrency guarantees
 - `echo.py` - chapter 2, echo workload (done)
+- `broadcast.py` - chapter 3.1, gossip broadcast over the given topology. Node-to-node
+  messages use type `gossip` (fire-and-forget, no reply); client requests use `broadcast`.
 - `run.sh` - test runner; add a case per workload as chapters are added
 - `README.md` - setup notes and chapter progress checklist
 
